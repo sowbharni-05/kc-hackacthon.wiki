@@ -163,6 +163,6 @@ else
 
 ### Sequence
 
-<img width="952" alt="image" src="https://github.com/sowbharni-05/kc-hackacthon/assets/85208599/46b2653c-504a-4e79-94b8-8a7dc35630ea">
+![image](https://github.com/sowbharni-05/kc-hackacthon/assets/85208599/a06f3cce-bc81-441d-ac2f-e2cde962f8ae)
 
 
