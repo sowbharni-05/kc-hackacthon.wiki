@@ -14,13 +14,13 @@
  
 Authentication Context Class Reference (ACR) value is mapped to which Level of Assurance (LoA). 
 
-- The ACR claim will be included in the access token and ID token.  
+The ACR claim will be included in the access token and ID token.  
 
 - Enable client authentication and Authorization  
 
-- Create a new browser flow with Condition 
+- Create a new browser flow with level of authentication 
 
-- Level Of Authentication based on Acr values as 
+- Level Of Authentication based on Acr values as can be made as
   
 <img width="1346" alt="image" src="https://github.com/sowbharni-05/kc-hackacthon/assets/85208599/c672813b-daf1-4d6a-9b62-efa5f7021bbe">  
  
@@ -28,7 +28,7 @@ Authentication Context Class Reference (ACR) value is mapped to which Level of A
 
 <img width="742" alt="image" src="https://github.com/sowbharni-05/kc-hackacthon/assets/85208599/ec3f3850-2693-432e-9524-6acf390f0f17">  
 
-- Add Payment process validation in the js file Keycloak custom provider 
+- Implement Payment process validation in the js file Keycloak custom provider 
 
 - Create a new resource (Clients > Select Client > Authorization > Resource > Create Resource) 
 
