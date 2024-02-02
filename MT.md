@@ -9,7 +9,7 @@
 
 3. This can be achieved with AbstractRoutingDatasource, which dynamically determines the actual DataSource based on the current tenant.
 
-4. The AbstractRoutingDataSource routes getConnection calls to one of the various target DataSources based on a lookup key, which is usually determined through some thread-bound transaction context. and So, we create a TenantContext class for storing the current tenant in each request
+4. The AbstractRoutingDataSource routes getConnection calls to one of the various target DataSources based on a lookup key, which is usually determined through some thread-bound transaction context.
 
 ```
 public class MultitenantDataSource extends AbstractRoutingDataSource {
@@ -20,9 +20,27 @@ public class MultitenantDataSource extends AbstractRoutingDataSource {
     }
 }
 ```
-5. We use a ThreadLocal object for keeping the tenant ID for the current request. Also, we use the set method to store the tenant ID and the get() method to retrieve it.
 
-6. When we perform any tenant operation, we need to set the tenant ID in a Filter or Interceptor before hitting controller endpoints.
+5. we create a TenantContext class for storing the current tenant in each request
+
+public class TenantContext {
+
+    private static final ThreadLocal<String> CURRENT_TENANT = new ThreadLocal<>();
+
+    public static String getCurrentTenant() {
+        return CURRENT_TENANT.get();
+    }
+
+    public static void setCurrentTenant(String tenant) {
+        CURRENT_TENANT.set(tenant);
+    }
+}
+
+
+6. We use a ThreadLocal object for keeping the tenant ID for the current request. Also, we use the set method to store the tenant ID and the get() method to retrieve it.
+
+
+7. When we perform any tenant operation, we need to set the tenant ID in a Filter or Interceptor before hitting controller endpoints.
 
 ```
  public void doFilter(ServletRequest request, ServletResponse response,
@@ -40,7 +58,7 @@ public class MultitenantDataSource extends AbstractRoutingDataSource {
     }
 ```
 
- 7. Here we implement multi-tenancy based on a Database per Tenant. We require multiple databases, so we need to declare multiple data sources in the Spring Boot application or configure the data sources in separate tenant files. 
+ 8. Here we implement multi-tenancy based on a Database per Tenant. We require multiple databases, so we need to declare multiple data sources in the Spring Boot application or configure the data sources in separate tenant files. 
 
 ```
 public DataSource dataSource() {
@@ -67,7 +85,7 @@ public DataSource dataSource() {
     }
 
 ```
- 8. We create the MultitenantConfiguration class to read the tenant’s data and create DataSource using the DataSourceBuilder class. Also, we set DataSources in the AbstractRoutingDataSource class and the setup is ready now
+ 9. We create the MultitenantConfiguration class to read the tenant’s data and create DataSource using the DataSourceBuilder class. Also, we set DataSources in the AbstractRoutingDataSource class and the setup is ready now
 
 
 
@@ -75,10 +93,22 @@ public DataSource dataSource() {
 
 DataBase per tenant model
 
+### tenant-api service config
 
-### Execution
+```lua
+server {
+    listen              443 ssl http2	;
+    server_name         tenant1.api.banfico.local;
+    ..
 
- Tenant filter checks for the Tenant-ID header and the extracted tenant header value is added to the thread object, based on the thread object tenant, the payment resource is being processed and saved to the respective tenant data source created
+    location / {
+
+        proxy_busy_buffers_size   512k;
+        proxy_buffers   4 512k;
+        proxy_buffer_size   256k;
+
+        proxy_set_header tenant tenant1;
+```
 
 #### Sequence Diagram 
 
